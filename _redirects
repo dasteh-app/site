@@ -1,5 +1,6 @@
 # /go/<channel>-<slug> -> Apify Store page (302). Channels: site, registry, github, readme.
-# Static rules only (Cloudflare Pages limit: 2,000 static). Counting design: dasteh/README.md.
+# Fallback map: the /go/* Pages Function (functions/go/[[path]].js) serves these same paths and
+# counts clicks; Cloudflare does not apply _redirects to Function-served paths. See dasteh/README.md.
 /go/site-ai-answer-brand-tracker https://apify.com/nimsical/ai-answer-brand-tracker 302
 /go/site-apify-store-rank https://apify.com/nimsical/apify-store-rank 302
 /go/site-bluesky-scraper https://apify.com/nimsical/bluesky-scraper 302
