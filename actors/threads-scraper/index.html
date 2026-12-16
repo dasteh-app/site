@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads &amp; Bluesky Scraper: Posts, Search, Profiles &amp; Replies | Dasteh</title>
+<meta name="description" content="Search posts, profiles and reply threads on Meta Threads and Bluesky, logged-out, as JSON.">
+<link rel="canonical" href="https://dasteh.app/actors/threads-scraper/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p><a href="/">&larr; All actors</a></p>
+<h1>Threads &amp; Bluesky Scraper: Posts, Search, Profiles &amp; Replies</h1>
+<p>Search posts, scrape profiles and collect reply threads on Meta Threads (threads.net / threads.com) and Bluesky in one actor, logged-out, as structured JSON with matching row shapes across both platforms. HTTP API &amp; MCP endpoint. Built for social listening, brand monitoring and agent pipelines.</p>
+<p><a class="btn" href="/go/site-threads-scraper">Open on Apify Store</a></p>
+<h2>Example input</h2>
+<pre><code>{
+  &quot;platform&quot;: &quot;threads&quot;,
+  &quot;mode&quot;: &quot;search&quot;,
+  &quot;query&quot;: &quot;openai&quot;,
+  &quot;maxItems&quot;: 50
+}</code></pre>
+<h2>Use from an AI agent (MCP)</h2>
+<p>Apify's hosted MCP server exposes this actor as a tool. Add it to an MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;threads-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/threads-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Runs are billed to your own Apify account; see the Store page for pricing.</p>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>

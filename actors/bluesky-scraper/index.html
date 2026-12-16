@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluesky Scraper: Search, Profiles, Posts &amp; Replies | Dasteh</title>
+<meta name="description" content="Scrape Bluesky logged-out via the public AT Protocol AppView: search, author feeds, threads.">
+<link rel="canonical" href="https://dasteh.app/actors/bluesky-scraper/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p><a href="/">&larr; All actors</a></p>
+<h1>Bluesky Scraper: Search, Profiles, Posts &amp; Replies</h1>
+<p>Scrape Bluesky logged-out via the public AT Protocol (ATProto) AppView: keyword search, author feeds and reply threads (up to 6 levels) as clean structured JSON. Respects authors&#x27; no-unauthenticated labels. Built for social listening, research and agent pipelines.</p>
+<p><a class="btn" href="/go/site-bluesky-scraper">Open on Apify Store</a></p>
+<h2>Example input</h2>
+<pre><code>{
+  &quot;mode&quot;: &quot;search&quot;,
+  &quot;query&quot;: &quot;ai&quot;,
+  &quot;maxItems&quot;: 50
+}</code></pre>
+<h2>Use from an AI agent (MCP)</h2>
+<p>Apify's hosted MCP server exposes this actor as a tool. Add it to an MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;bluesky-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/bluesky-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Runs are billed to your own Apify account; see the Store page for pricing.</p>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>

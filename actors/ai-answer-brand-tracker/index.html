@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Answer Brand Tracker: LLM Brand Tracking for AEO and GEO | Dasteh</title>
+<meta name="description" content="Ask LLMs your buyers&#x27; questions and see whether and where your brand appears in the answers.">
+<link rel="canonical" href="https://dasteh.app/actors/ai-answer-brand-tracker/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p><a href="/">&larr; All actors</a></p>
+<h1>AI Answer Brand Tracker: LLM Brand Tracking for AEO and GEO</h1>
+<p>LLM brand tracking for answer engine optimization (AEO) and generative engine optimization (GEO): ask GPT, Gemini &amp; more your buyers&#x27; questions. Per answer: snippet and where in the text it first appears; per question: mention rate and share of voice for your brand and competitors. No web search.</p>
+<p><a class="btn" href="/go/site-ai-answer-brand-tracker">Open on Apify Store</a></p>
+<h2>Example input</h2>
+<pre><code>{
+  &quot;queries&quot;: [
+    &quot;best web scraping platform&quot;
+  ],
+  &quot;brands&quot;: [
+    &quot;Apify&quot;
+  ],
+  &quot;models&quot;: [
+    &quot;google/gemini-2.5-flash-lite&quot;,
+    &quot;openai/gpt-5-mini&quot;
+  ],
+  &quot;repetitions&quot;: 1
+}</code></pre>
+<h2>Use from an AI agent (MCP)</h2>
+<p>Apify's hosted MCP server exposes this actor as a tool. Add it to an MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;ai-answer-brand-tracker&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/ai-answer-brand-tracker&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Runs are billed to your own Apify account; see the Store page for pricing.</p>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>

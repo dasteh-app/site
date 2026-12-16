@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Ads Transparency Scraper: Competitor Ads Library | Dasteh</title>
+<meta name="description" content="Scrape Google Ads Transparency Center ads by brand, domain or advertiser ID as structured JSON.">
+<link rel="canonical" href="https://dasteh.app/actors/google-ads-library-scraper/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p><a href="/">&larr; All actors</a></p>
+<h1>Google Ads Transparency Scraper: Competitor Ads Library</h1>
+<p>Scrape the Google Ads Library (Ads Transparency Center) by brand, website domain or advertiser ID. One JSON row per ad creative: advertiser, format, first/last shown dates, preview and ad page links. No login, no Google account, typed no-results rows. Built for competitor ad monitoring and agents.</p>
+<p><a class="btn" href="/go/site-google-ads-library-scraper">Open on Apify Store</a></p>
+<h2>Example input</h2>
+<pre><code>{
+  &quot;queries&quot;: [
+    &quot;nike&quot;
+  ]
+}</code></pre>
+<h2>Use from an AI agent (MCP)</h2>
+<p>Apify's hosted MCP server exposes this actor as a tool. Add it to an MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;google-ads-library-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/google-ads-library-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Runs are billed to your own Apify account; see the Store page for pricing.</p>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>

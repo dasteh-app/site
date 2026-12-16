@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Finder: Name + Domain to Email Pattern | Dasteh</title>
+<meta name="description" content="Guess a person&#x27;s likely work email from name and domain, ranked by evidence, with confidence.">
+<link rel="canonical" href="https://dasteh.app/actors/email-pattern-finder/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p><a href="/">&larr; All actors</a></p>
+<h1>Email Finder: Name + Domain to Email Pattern</h1>
+<p>Find a person&#x27;s likely work email from their name and company domain. An email permutator that ranks guesses by evidence from the company&#x27;s own website, MX checks and pattern priors, with honest confidence levels - no SMTP claims, no scraped directories.</p>
+<p><a class="btn" href="/go/site-email-pattern-finder">Open on Apify Store</a></p>
+<h2>Example input</h2>
+<pre><code>{
+  &quot;people&quot;: [
+    {
+      &quot;fullName&quot;: &quot;Jane Doe&quot;,
+      &quot;domain&quot;: &quot;apify.com&quot;
+    }
+  ]
+}</code></pre>
+<h2>Use from an AI agent (MCP)</h2>
+<p>Apify's hosted MCP server exposes this actor as a tool. Add it to an MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;email-pattern-finder&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/email-pattern-finder&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Runs are billed to your own Apify account; see the Store page for pricing.</p>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>

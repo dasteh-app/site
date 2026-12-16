@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Reels Transcript Scraper: Reel to Text | Dasteh</title>
+<meta name="description" content="Transcripts of public Instagram Reels via AI speech-to-text, in the original spoken language.">
+<link rel="canonical" href="https://dasteh.app/actors/instagram-reels-transcript-scraper/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p><a href="/">&larr; All actors</a></p>
+<h1>Instagram Reels Transcript Scraper: Reel to Text</h1>
+<p>Instagram Reels transcription: get the transcript of any public Reel as structured JSON. Uses AI speech-to-text on every reel, in the original spoken language. Takes reel URLs or shortcodes — bulk: up to 1,000 links per run. For agents, content research and trend mining.</p>
+<p><a class="btn" href="/go/site-instagram-reels-transcript-scraper">Open on Apify Store</a></p>
+<h2>Example input</h2>
+<pre><code>{
+  &quot;reelUrls&quot;: [
+    &quot;https://www.instagram.com/reel/&lt;shortcode&gt;/&quot;
+  ]
+}</code></pre>
+<h2>Use from an AI agent (MCP)</h2>
+<p>Apify's hosted MCP server exposes this actor as a tool. Add it to an MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;instagram-reels-transcript-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/instagram-reels-transcript-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Runs are billed to your own Apify account; see the Store page for pricing.</p>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>

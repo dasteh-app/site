@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Package Keyword Rank: npm, crates.io, Maven, RubyGems &amp; More | Dasteh</title>
+<meta name="description" content="Where packages rank for a keyword on npm, crates.io, Maven, RubyGems, NuGet, Hex and Swift.">
+<link rel="canonical" href="https://dasteh.app/actors/package-registry-rank/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p><a href="/">&larr; All actors</a></p>
+<h1>Package Keyword Rank: npm, crates.io, Maven, RubyGems &amp; More</h1>
+<p>See which packages rank for any keyword on npm, crates.io, Maven Central, RubyGems, NuGet, Hex and the Swift Package Index: 1-based positions from each registry&#x27;s own default ordering, downloads, versions and links as JSON, plus per-query summaries. Logged-out public APIs only. Built for agents.</p>
+<p><a class="btn" href="/go/site-package-registry-rank">Open on Apify Store</a></p>
+<h2>Example input</h2>
+<pre><code>{
+  &quot;queries&quot;: [
+    &quot;http client&quot;
+  ],
+  &quot;registries&quot;: [
+    &quot;npm&quot;,
+    &quot;crates&quot;
+  ],
+  &quot;maxResultsPerQuery&quot;: 25
+}</code></pre>
+<h2>Use from an AI agent (MCP)</h2>
+<p>Apify's hosted MCP server exposes this actor as a tool. Add it to an MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;package-registry-rank&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/package-registry-rank&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Runs are billed to your own Apify account; see the Store page for pricing.</p>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>
