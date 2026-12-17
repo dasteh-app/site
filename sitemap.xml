@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dasteh.app/</loc></url>
+  <url><loc>https://dasteh.app/guides/track-brand-mentions-in-ai-answers/</loc></url>
+  <url><loc>https://dasteh.app/guides/tiktok-transcript-api/</loc></url>
+  <url><loc>https://dasteh.app/guides/apify-store-search-rank/</loc></url>
   <url><loc>https://dasteh.app/actors/ai-answer-brand-tracker/</loc></url>
   <url><loc>https://dasteh.app/actors/apify-store-rank/</loc></url>
   <url><loc>https://dasteh.app/actors/bluesky-scraper/</loc></url>

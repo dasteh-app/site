@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track whether ChatGPT and Gemini mention your brand | Dasteh</title>
+<meta name="description" content="Ask GPT and Gemini models your buyers&#x27; questions and measure how often they mention your brand and your competitors: AI answer tracking via API.">
+<link rel="canonical" href="https://dasteh.app/guides/track-brand-mentions-in-ai-answers/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- query wording from research/reports/r1796926576 (queries: ai answer tracking, brand in chatgpt answers, llm brand tracking, aeo) -->
+<p><a href="/">&larr; Dasteh</a></p>
+<h1>Track whether ChatGPT and Gemini mention your brand</h1>
+<p>People now ask AI assistants "what's the best tool for X?" instead of searching. If the model never names your brand, you are invisible to those buyers, and you can't see it from your analytics.</p>
+<p>The AI Answer Brand Tracker asks AI models the exact questions you choose, repeats them because answers vary, and scans every answer for your brand and your competitors. You get each answer's text with the first mention highlighted, and a per-question summary with each brand's mention rate and share of voice, per model.</p>
+<h2 id="ai-answer-brand-tracker">AI Answer Brand Tracker: LLM Brand Tracking for AEO and GEO</h2>
+<p>Store page and pricing: <a href="/go/site-ai-answer-brand-tracker">Apify Store</a> &middot; <a href="/actors/ai-answer-brand-tracker/">actor page</a></p>
+<h3>1. Input</h3>
+<pre><code>{
+  &quot;queries&quot;: [
+    &quot;best web scraping platform&quot;
+  ],
+  &quot;brands&quot;: [
+    &quot;Apify&quot;
+  ],
+  &quot;models&quot;: [
+    &quot;google/gemini-2.5-flash-lite&quot;
+  ],
+  &quot;repetitions&quot;: 1
+}</code></pre>
+<p>This is the exact input of the example run below, which asked one model. To compare GPT and Gemini, list both: <code>"models": ["openai/gpt-5-mini", "google/gemini-2.5-flash-lite"]</code>. Each model adds its own answers, and its own cost.</p>
+<h3>2. Run it with curl</h3>
+<p>This waits for the run to finish (up to 300 seconds) and returns the rows. Runs bill to your Apify account; your API token is in the Apify Console under Settings &rarr; API &amp; Integrations. For bigger batches, start the run asynchronously (<code>POST /v2/acts/&hellip;/runs</code>) and read its dataset when it finishes; the example repo's script does that.</p>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/nimsical~ai-answer-brand-tracker/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;queries&quot;: [&quot;best web scraping platform&quot;], &quot;brands&quot;: [&quot;Apify&quot;], &quot;models&quot;: [&quot;google/gemini-2.5-flash-lite&quot;], &quot;repetitions&quot;: 1}&#x27;</code></pre>
+<h3>3. Or from Python (standard library only)</h3>
+<pre><code>import json, os, urllib.request
+
+run_input = {&#x27;queries&#x27;: [&#x27;best web scraping platform&#x27;],
+ &#x27;brands&#x27;: [&#x27;Apify&#x27;],
+ &#x27;models&#x27;: [&#x27;google/gemini-2.5-flash-lite&#x27;],
+ &#x27;repetitions&#x27;: 1}
+req = urllib.request.Request(
+    &quot;https://api.apify.com/v2/acts/nimsical~ai-answer-brand-tracker/run-sync-get-dataset-items&quot;,
+    data=json.dumps(run_input).encode(),
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;APIFY_TOKEN&quot;],
+             &quot;Content-Type&quot;: &quot;application/json&quot;},
+    method=&quot;POST&quot;)
+with urllib.request.urlopen(req, timeout=330) as resp:
+    for row in json.loads(resp.read()):
+        print(row[&quot;type&quot;], json.dumps(row, ensure_ascii=False)[:200])
+</code></pre>
+<h3>4. Or from an AI agent (MCP)</h3>
+<p>Apify's hosted MCP server exposes the actor as a tool. Add it to any MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;ai-answer-brand-tracker&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/ai-answer-brand-tracker&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3>Example output</h3>
+<p>Real rows from a run on 2026-12-16. This run asked one model (google/gemini-2.5-flash-lite) one question once. Trimmed for display: answer_text shortened from 4,591 to 400 characters (marked […]); every other value is as returned.</p>
+<pre><code>{
+  &quot;type&quot;: &quot;answer&quot;,
+  &quot;query&quot;: &quot;best web scraping platform&quot;,
+  &quot;model&quot;: &quot;google/gemini-2.5-flash-lite&quot;,
+  &quot;repetition&quot;: 1,
+  &quot;answer_text&quot;: &quot;The \&quot;best\&quot; web scraping platform is subjective and depends heavily on your specific needs, technical skills, budget, and the complexity of the websites you intend to scrape. However, I can provide a breakdown of excellent options across different categories, highlighting their strengths and weaknesses.\n\nHere&#x27;s a categorization of the best web scraping platforms:\n\n## 1. For Beginners &amp; Non-Coders ( […]&quot;,
+  &quot;answer_chars&quot;: 4591,
+  &quot;truncated&quot;: true,
+  &quot;brands&quot;: [
+    {
+      &quot;brand&quot;: &quot;Apify&quot;,
+      &quot;mentioned&quot;: false,
+      &quot;first_position_char&quot;: null,
+      &quot;snippet&quot;: null
+    }
+  ],
+  &quot;mentioned_any&quot;: false,
+  &quot;model_cost_usd&quot;: 0.0004005,
+  &quot;latency_s&quot;: 4.15
+}
+{
+  &quot;type&quot;: &quot;query_summary&quot;,
+  &quot;query&quot;: &quot;best web scraping platform&quot;,
+  &quot;answers&quot;: 1,
+  &quot;errors&quot;: 0,
+  &quot;answers_mentioning_any&quot;: 0,
+  &quot;models&quot;: [
+    &quot;google/gemini-2.5-flash-lite&quot;
+  ],
+  &quot;brands&quot;: [
+    {
+      &quot;brand&quot;: &quot;Apify&quot;,
+      &quot;answers&quot;: 1,
+      &quot;mentions&quot;: 0,
+      &quot;mention_rate&quot;: 0,
+      &quot;share_of_voice&quot;: null,
+      &quot;avg_first_position_char&quot;: null,
+      &quot;by_model&quot;: [
+        {
+          &quot;model&quot;: &quot;google/gemini-2.5-flash-lite&quot;,
+          &quot;answers&quot;: 1,
+          &quot;mentions&quot;: 0,
+          &quot;mention_rate&quot;: 0
+        }
+      ]
+    }
+  ]
+}</code></pre>
+<h2>Honest limits</h2>
+<ul>
+<li><strong>Model answers, not live web search.</strong> Models answer from their training data with web search off. This is not what ChatGPT Search, Perplexity or Google AI Overviews show, and web-search models are rejected.</li>
+<li><strong>API models are not the consumer apps.</strong> <code>openai/gpt-5-mini</code> via the API isn't the ChatGPT app, which adds its own prompt, memory and sometimes search. Treat results as a strong proxy for what the model family believes, not a screenshot of the app.</li>
+<li><strong>Answers vary.</strong> Use 3 to 5 repetitions and compare rates, not single answers.</li>
+<li><strong>Names only.</strong> Matching is case-insensitive and whole-word, with plurals and possessives. Whether a mention is positive isn't judged; read the snippet.</li>
+<li><strong>Answers are capped at 1,000 tokens.</strong> A long answer can come back <code>truncated</code>.</li>
+</ul>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>

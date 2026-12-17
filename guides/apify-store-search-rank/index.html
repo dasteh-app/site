@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check where your Apify actor ranks in Apify Store search | Dasteh</title>
+<meta name="description" content="See where any Apify Store username&#x27;s actors rank for a keyword in the Store search API, and tell &quot;not ranking&quot; apart from &quot;not indexed&quot;.">
+<link rel="canonical" href="https://dasteh.app/guides/apify-store-search-rank/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- query wording from research/reports/r1797309003 (apify store rank, actor rank, apify store search, apify store seo) -->
+<p><a href="/">&larr; Dasteh</a></p>
+<h1>Check where your Apify actor ranks in Apify Store search</h1>
+<p>You published an actor on Apify Store and want to know where it shows up for the keywords your users type, and whether a copy change moved it. The Store shows no rank, and checking by hand doesn't scale past a few keywords.</p>
+<p>The Apify Store Keyword Rank actor searches the Store's own public search API for each keyword and returns the ranked listings, with users in the last 30 days, rating and pricing model. Name your username and every keyword gets a status: <code>ranked</code> (with your positions), <code>not_in_top_n</code>, or <code>not_indexed</code>, meaning the public catalog lists none of your actors, so no keyword can rank them yet.</p>
+<h2 id="apify-store-rank">Apify Store Keyword Rank: Track Your Actor&#x27;s Search Position</h2>
+<p>Store page and pricing: <a href="/go/site-apify-store-rank">Apify Store</a> &middot; <a href="/actors/apify-store-rank/">actor page</a></p>
+<h3>1. Input</h3>
+<pre><code>{
+  &quot;queries&quot;: [
+    &quot;tiktok transcript&quot;
+  ],
+  &quot;maxResultsPerQuery&quot;: 25
+}</code></pre>
+<p>This is the exact input of the example run below, which named no username, so its summary has no highlight status. To track your own actors, add <code>"highlightUsername": "&lt;your-username&gt;"</code>: every keyword then reports <code>ranked</code> with your positions, <code>not_in_top_n</code> or <code>not_indexed</code>.</p>
+<h3>2. Run it with curl</h3>
+<p>This waits for the run to finish (up to 300 seconds) and returns the rows. Runs bill to your Apify account; your API token is in the Apify Console under Settings &rarr; API &amp; Integrations. For bigger batches, start the run asynchronously (<code>POST /v2/acts/&hellip;/runs</code>) and read its dataset when it finishes; the example repo's script does that.</p>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/nimsical~apify-store-rank/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;queries&quot;: [&quot;tiktok transcript&quot;], &quot;maxResultsPerQuery&quot;: 25}&#x27;</code></pre>
+<h3>3. Or from Python (standard library only)</h3>
+<pre><code>import json, os, urllib.request
+
+run_input = {&#x27;queries&#x27;: [&#x27;tiktok transcript&#x27;], &#x27;maxResultsPerQuery&#x27;: 25}
+req = urllib.request.Request(
+    &quot;https://api.apify.com/v2/acts/nimsical~apify-store-rank/run-sync-get-dataset-items&quot;,
+    data=json.dumps(run_input).encode(),
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;APIFY_TOKEN&quot;],
+             &quot;Content-Type&quot;: &quot;application/json&quot;},
+    method=&quot;POST&quot;)
+with urllib.request.urlopen(req, timeout=330) as resp:
+    for row in json.loads(resp.read()):
+        print(row[&quot;type&quot;], json.dumps(row, ensure_ascii=False)[:200])
+</code></pre>
+<h3>4. Or from an AI agent (MCP)</h3>
+<p>Apify's hosted MCP server exposes the actor as a tool. Add it to any MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify-store-rank&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/apify-store-rank&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3>Example output</h3>
+<p>Real rows from a run on 2026-12-16. Trimmed for display: listing rows for ranks 11-25 omitted (11 of 26 rows shown: ranks 1-10 plus the query_summary); values as returned.</p>
+<pre><code>{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 1,
+  &quot;actor&quot;: &quot;clockworks/tiktok-transcript-extractor&quot;,
+  &quot;username&quot;: &quot;clockworks&quot;,
+  &quot;name&quot;: &quot;tiktok-transcript-extractor&quot;,
+  &quot;title&quot;: &quot;TikTok Transcript Extractor&quot;,
+  &quot;users_30d&quot;: 517,
+  &quot;users_total&quot;: 1978,
+  &quot;rating&quot;: 4.999999999999999,
+  &quot;rating_count&quot;: 11,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/clockworks/tiktok-transcript-extractor&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 2,
+  &quot;actor&quot;: &quot;apple_yang/tiktok-transcripts-scraper&quot;,
+  &quot;username&quot;: &quot;apple_yang&quot;,
+  &quot;name&quot;: &quot;tiktok-transcripts-scraper&quot;,
+  &quot;title&quot;: &quot;TikTok Transcript Scraper: Captions, Profiles &amp; Batches&quot;,
+  &quot;users_30d&quot;: 635,
+  &quot;users_total&quot;: 1362,
+  &quot;rating&quot;: 5,
+  &quot;rating_count&quot;: 9,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/apple_yang/tiktok-transcripts-scraper&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 3,
+  &quot;actor&quot;: &quot;scrape-creators/best-tiktok-transcripts-scraper&quot;,
+  &quot;username&quot;: &quot;scrape-creators&quot;,
+  &quot;name&quot;: &quot;best-tiktok-transcripts-scraper&quot;,
+  &quot;title&quot;: &quot;Best Tiktok Transcripts Scraper&quot;,
+  &quot;users_30d&quot;: 599,
+  &quot;users_total&quot;: 4259,
+  &quot;rating&quot;: 4.7762769435563515,
+  &quot;rating_count&quot;: 7,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/scrape-creators/best-tiktok-transcripts-scraper&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 4,
+  &quot;actor&quot;: &quot;sian.agency/best-tiktok-ai-transcript-extractor&quot;,
+  &quot;username&quot;: &quot;sian.agency&quot;,
+  &quot;name&quot;: &quot;best-tiktok-ai-transcript-extractor&quot;,
+  &quot;title&quot;: &quot;Best Tiktok Ai Transcript Extractor&quot;,
+  &quot;users_30d&quot;: 67,
+  &quot;users_total&quot;: 1282,
+  &quot;rating&quot;: 5,
+  &quot;rating_count&quot;: 6,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/sian.agency/best-tiktok-ai-transcript-extractor&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 5,
+  &quot;actor&quot;: &quot;dz_omar/tiktok-video-downloader&quot;,
+  &quot;username&quot;: &quot;dz_omar&quot;,
+  &quot;name&quot;: &quot;tiktok-video-downloader&quot;,
+  &quot;title&quot;: &quot;TikTok Transcript &amp; Video Scraper 📝 SRT, Stats &amp; No Watermark&quot;,
+  &quot;users_30d&quot;: 24,
+  &quot;users_total&quot;: 204,
+  &quot;rating&quot;: 5,
+  &quot;rating_count&quot;: 6,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/dz_omar/tiktok-video-downloader&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 6,
+  &quot;actor&quot;: &quot;lofomachines/tiktok-transcription-ai&quot;,
+  &quot;username&quot;: &quot;lofomachines&quot;,
+  &quot;name&quot;: &quot;tiktok-transcription-ai&quot;,
+  &quot;title&quot;: &quot;TikTok Transcription AI - 1.5$ for 1000 Videos&quot;,
+  &quot;users_30d&quot;: 24,
+  &quot;users_total&quot;: 297,
+  &quot;rating&quot;: 0,
+  &quot;rating_count&quot;: 0,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/lofomachines/tiktok-transcription-ai&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 7,
+  &quot;actor&quot;: &quot;lergassy/tiktok-transcript-scraper&quot;,
+  &quot;username&quot;: &quot;lergassy&quot;,
+  &quot;name&quot;: &quot;tiktok-transcript-scraper&quot;,
+  &quot;title&quot;: &quot;TikTok Transcript Scraper — TikTok Video to Text&quot;,
+  &quot;users_30d&quot;: 33,
+  &quot;users_total&quot;: 90,
+  &quot;rating&quot;: 5,
+  &quot;rating_count&quot;: 3,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/lergassy/tiktok-transcript-scraper&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 8,
+  &quot;actor&quot;: &quot;memo23/tiktok-transcript-extractor-cheerio&quot;,
+  &quot;username&quot;: &quot;memo23&quot;,
+  &quot;name&quot;: &quot;tiktok-transcript-extractor-cheerio&quot;,
+  &quot;title&quot;: &quot;TikTok Transcript Scraper &amp; Extractor — SRT, VTT, Whisper AI&quot;,
+  &quot;users_30d&quot;: 10,
+  &quot;users_total&quot;: 590,
+  &quot;rating&quot;: 2.9526325753344373,
+  &quot;rating_count&quot;: 11,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/memo23/tiktok-transcript-extractor-cheerio&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 9,
+  &quot;actor&quot;: &quot;agentx/tiktok-transcript&quot;,
+  &quot;username&quot;: &quot;agentx&quot;,
+  &quot;name&quot;: &quot;tiktok-transcript&quot;,
+  &quot;title&quot;: &quot;TikTok Transcript: Clip Speech to Text&quot;,
+  &quot;users_30d&quot;: 14,
+  &quot;users_total&quot;: 571,
+  &quot;rating&quot;: 5,
+  &quot;rating_count&quot;: 3,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/agentx/tiktok-transcript&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;listing_rank&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;rank&quot;: 10,
+  &quot;actor&quot;: &quot;deapi/tiktok-transcript-scraper&quot;,
+  &quot;username&quot;: &quot;deapi&quot;,
+  &quot;name&quot;: &quot;tiktok-transcript-scraper&quot;,
+  &quot;title&quot;: &quot;TikTok Transcript from Audio: SRT, VTT &amp; Speakers&quot;,
+  &quot;users_30d&quot;: 12,
+  &quot;users_total&quot;: 34,
+  &quot;rating&quot;: 5,
+  &quot;rating_count&quot;: 3,
+  &quot;pricing_model&quot;: &quot;PAY_PER_EVENT&quot;,
+  &quot;is_highlighted&quot;: false,
+  &quot;listing_url&quot;: &quot;https://apify.com/deapi/tiktok-transcript-scraper&quot;,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}
+{
+  &quot;type&quot;: &quot;query_summary&quot;,
+  &quot;query&quot;: &quot;tiktok transcript&quot;,
+  &quot;returned&quot;: 25,
+  &quot;requested_depth&quot;: 25,
+  &quot;searched_depth&quot;: 25,
+  &quot;depth_cap&quot;: 100,
+  &quot;rank_basis&quot;: &quot;apify_store_api_default&quot;,
+  &quot;highlight_username&quot;: null,
+  &quot;highlight_status&quot;: null,
+  &quot;highlight_positions&quot;: [],
+  &quot;top10_leader_share&quot;: 0.2672,
+  &quot;top3_share_of_top10&quot;: 0.9049,
+  &quot;concentration_basis&quot;: &quot;users_30d&quot;,
+  &quot;fetched_at&quot;: &quot;2026-12-16T15:53:59+00:00&quot;
+}</code></pre>
+<h2>Honest limits</h2>
+<ul>
+<li><strong>Store API order, not the website or Google.</strong> Rank is the position in the Store search API's default order, the same order Apify's MCP <code>search-actors</code> tool gives AI agents. The search box on apify.com/store uses a separate index and can disagree.</li>
+<li><strong>100 deep at most.</strong> The Store search API returns no more than 100 listings per query.</li>
+<li><strong>A snapshot.</strong> Ranks are as of each row's <code>fetched_at</code>, and the Store re-ranks continuously.</li>
+<li><strong>No personal data.</strong> Rows carry public listing identity and stats only, never publishers' names or pictures.</li>
+</ul>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>

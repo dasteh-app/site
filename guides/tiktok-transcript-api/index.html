@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a TikTok video transcript via API (and Instagram Reels too) | Dasteh</title>
+<meta name="description" content="Transcribe TikTok videos and Instagram Reels via API: TikTok&#x27;s own captions with timestamps when they exist, AI speech-to-text otherwise, as JSON.">
+<link rel="canonical" href="https://dasteh.app/guides/tiktok-transcript-api/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- query wording from research/reports/r1796943189 (tiktok transcript api, transcribe tiktok, tiktok transcript ai); r1796965262 (instagram transcription, reels transcription) -->
+<p><a href="/">&larr; Dasteh</a></p>
+<h1>Get a TikTok video transcript via API (and Instagram Reels too)</h1>
+<p>You want what a video says as text: to research a niche, quote a creator accurately, repurpose your own videos, or feed an AI agent. Watching and typing doesn't scale, and most TikToks (about 3 in 4 in our sample) have no captions at all.</p>
+<p>The TikTok Transcript Scraper uses TikTok's own captions, with timestamps, when a video has them, and falls back to AI speech-to-text in the spoken language when it doesn't. Instagram publishes no caption tracks for Reels, so its sibling, the Instagram Reels Transcript Scraper, transcribes every reel with AI. Both return exactly one row per unique video, so a run never ends empty without saying why.</p>
+<p>Jump to: <a href="#tiktok-transcript-scraper">TikTok Transcript Scraper: Video to Text (AI Fallback)</a> &middot; <a href="#instagram-reels-transcript-scraper">Instagram Reels Transcript Scraper: Reel to Text</a></p>
+<h2 id="tiktok-transcript-scraper">TikTok Transcript Scraper: Video to Text (AI Fallback)</h2>
+<p>Store page and pricing: <a href="/go/site-tiktok-transcript-scraper">Apify Store</a> &middot; <a href="/actors/tiktok-transcript-scraper/">actor page</a></p>
+<h3>1. Input</h3>
+<pre><code>{
+  &quot;videoUrls&quot;: [
+    &quot;https://www.tiktok.com/@&lt;account&gt;/video/&lt;video-id&gt;&quot;
+  ],
+  &quot;language&quot;: &quot;auto&quot;,
+  &quot;fallbackToAsr&quot;: true,
+  &quot;includeSegments&quot;: true
+}</code></pre>
+
+<h3>2. Run it with curl</h3>
+<p>This waits for the run to finish (up to 300 seconds) and returns the rows. Runs bill to your Apify account; your API token is in the Apify Console under Settings &rarr; API &amp; Integrations. For bigger batches, start the run asynchronously (<code>POST /v2/acts/&hellip;/runs</code>) and read its dataset when it finishes; the example repo's script does that.</p>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/nimsical~tiktok-transcript-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;videoUrls&quot;: [&quot;https://www.tiktok.com/@&lt;account&gt;/video/&lt;video-id&gt;&quot;], &quot;language&quot;: &quot;auto&quot;, &quot;fallbackToAsr&quot;: true, &quot;includeSegments&quot;: true}&#x27;</code></pre>
+<h3>3. Or from Python (standard library only)</h3>
+<pre><code>import json, os, urllib.request
+
+run_input = {&#x27;videoUrls&#x27;: [&#x27;https://www.tiktok.com/@&lt;account&gt;/video/&lt;video-id&gt;&#x27;],
+ &#x27;language&#x27;: &#x27;auto&#x27;,
+ &#x27;fallbackToAsr&#x27;: True,
+ &#x27;includeSegments&#x27;: True}
+req = urllib.request.Request(
+    &quot;https://api.apify.com/v2/acts/nimsical~tiktok-transcript-scraper/run-sync-get-dataset-items&quot;,
+    data=json.dumps(run_input).encode(),
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;APIFY_TOKEN&quot;],
+             &quot;Content-Type&quot;: &quot;application/json&quot;},
+    method=&quot;POST&quot;)
+with urllib.request.urlopen(req, timeout=330) as resp:
+    for row in json.loads(resp.read()):
+        print(row[&quot;type&quot;], json.dumps(row, ensure_ascii=False)[:200])
+</code></pre>
+<h3>4. Or from an AI agent (MCP)</h3>
+<p>Apify's hosted MCP server exposes the actor as a tool. Add it to any MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;tiktok-transcript-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/tiktok-transcript-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3>Example output</h3>
+<p>Real rows from a run on 2026-12-16. Trimmed for display: the run&#x27;s second video is omitted (not a brand account) and the input shows only the kept link; text shortened from 1,650 to 400 characters (marked […]); first 3 of 52 segments shown. word_count and char_count describe the full transcript.</p>
+<p>That run's input:</p>
+<pre><code>{
+  &quot;videoUrls&quot;: [
+    &quot;https://www.tiktok.com/@izivizi.marketing/video/7711074650364693782&quot;
+  ],
+  &quot;language&quot;: &quot;auto&quot;,
+  &quot;fallbackToAsr&quot;: true,
+  &quot;includeSegments&quot;: true
+}</code></pre>
+<pre><code>{
+  &quot;type&quot;: &quot;transcript&quot;,
+  &quot;video_id&quot;: &quot;7711074650364693782&quot;,
+  &quot;url&quot;: &quot;https://www.tiktok.com/@izivizi.marketing/video/7711074650364693782&quot;,
+  &quot;author_handle&quot;: &quot;izivizi.marketing&quot;,
+  &quot;duration_s&quot;: 91,
+  &quot;language&quot;: &quot;en-US&quot;,
+  &quot;source&quot;: &quot;captions:MT&quot;,
+  &quot;text&quot;: &quot;There is a good way to research your videos. You have probably heard the standard advice, you find the most watched videos in your niche, you make a table, analyze the hooks, the structure, the way of presenting and looking for common ground between them, to apply the same formula in its own content. but here it turns out, that there is a small problem, which almost no one talks about. I give an e […]&quot;,
+  &quot;segments&quot;: [
+    {
+      &quot;start&quot;: 0.08,
+      &quot;end&quot;: 2.68,
+      &quot;text&quot;: &quot;There is a good way to research your videos.&quot;
+    },
+    {
+      &quot;start&quot;: 2.681,
+      &quot;end&quot;: 4.6,
+      &quot;text&quot;: &quot;You have probably heard the standard advice,&quot;
+    },
+    {
+      &quot;start&quot;: 4.64,
+      &quot;end&quot;: 6.52,
+      &quot;text&quot;: &quot;you find the most watched videos in your niche,&quot;
+    }
+  ],
+  &quot;word_count&quot;: 302,
+  &quot;char_count&quot;: 1650
+}</code></pre>
+<h2 id="instagram-reels-transcript-scraper">Instagram Reels Transcript Scraper: Reel to Text</h2>
+<p>Store page and pricing: <a href="/go/site-instagram-reels-transcript-scraper">Apify Store</a> &middot; <a href="/actors/instagram-reels-transcript-scraper/">actor page</a></p>
+<h3>1. Input</h3>
+<pre><code>{
+  &quot;reelUrls&quot;: [
+    &quot;https://www.instagram.com/reel/&lt;shortcode&gt;/&quot;
+  ]
+}</code></pre>
+
+<h3>2. Run it with curl</h3>
+<p>This waits for the run to finish (up to 300 seconds) and returns the rows. Runs bill to your Apify account; your API token is in the Apify Console under Settings &rarr; API &amp; Integrations. For bigger batches, start the run asynchronously (<code>POST /v2/acts/&hellip;/runs</code>) and read its dataset when it finishes; the example repo's script does that.</p>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/nimsical~instagram-reels-transcript-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;reelUrls&quot;: [&quot;https://www.instagram.com/reel/&lt;shortcode&gt;/&quot;]}&#x27;</code></pre>
+<h3>3. Or from Python (standard library only)</h3>
+<pre><code>import json, os, urllib.request
+
+run_input = {&#x27;reelUrls&#x27;: [&#x27;https://www.instagram.com/reel/&lt;shortcode&gt;/&#x27;]}
+req = urllib.request.Request(
+    &quot;https://api.apify.com/v2/acts/nimsical~instagram-reels-transcript-scraper/run-sync-get-dataset-items&quot;,
+    data=json.dumps(run_input).encode(),
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;APIFY_TOKEN&quot;],
+             &quot;Content-Type&quot;: &quot;application/json&quot;},
+    method=&quot;POST&quot;)
+with urllib.request.urlopen(req, timeout=330) as resp:
+    for row in json.loads(resp.read()):
+        print(row[&quot;type&quot;], json.dumps(row, ensure_ascii=False)[:200])
+</code></pre>
+<h3>4. Or from an AI agent (MCP)</h3>
+<p>Apify's hosted MCP server exposes the actor as a tool. Add it to any MCP client that supports Streamable HTTP and custom headers:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;instagram-reels-transcript-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=nimsical/instagram-reels-transcript-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_API_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3>Example output</h3>
+<p>Real rows from a run on 2026-12-16. Trimmed for display: the run&#x27;s other row, a creator&#x27;s reel, is omitted, and the input shows only the kept link; this row is as returned. A reel with speech returns type transcript with text, word_count and char_count, like the TikTok row above.</p>
+<p>That run's input:</p>
+<pre><code>{
+  &quot;reelUrls&quot;: [
+    &quot;https://www.instagram.com/p/DcwApJ2SUNd/&quot;
+  ]
+}</code></pre>
+<pre><code>{
+  &quot;type&quot;: &quot;no_video&quot;,
+  &quot;video_id&quot;: &quot;DcwApJ2SUNd&quot;,
+  &quot;url&quot;: &quot;https://www.instagram.com/p/DcwApJ2SUNd/&quot;,
+  &quot;author_handle&quot;: &quot;nasa&quot;,
+  &quot;duration_s&quot;: null,
+  &quot;reason&quot;: &quot;photo&quot;,
+  &quot;note&quot;: &quot;This is a photo post: it has no video, so there is nothing to transcribe. This is not an access block; retrying will not help (post DcwApJ2SUNd is a photo post (page: media_type 1 with image_versions2, no video fields)).&quot;
+}</code></pre>
+<h2>Honest limits</h2>
+<ul>
+<li><strong>Public videos only.</strong> Both read logged-out public pages, with no account. Private, friends-only and age-restricted videos can't be read; a login wall returns <code>blocked</code>.</li>
+<li><strong>AI transcripts have no timestamps.</strong> Only TikTok's native captions include <code>segments</code>; the actors never invent timing.</li>
+<li><strong>Verbatim, not perfect.</strong> Names and slang can be misspelled, and music-only videos return <code>no_speech</code>, which carries a small audio-analysis fee.</li>
+<li><strong>Caps.</strong> 25 MB of media per video, and AI transcription stops at about 10 minutes.</li>
+<li><strong>Instagram carousels</strong> that contain a video come back <code>blocked</code>, and photo posts come back <code>no_video</code>.</li>
+<li><strong>Personal data.</strong> Transcripts can contain names. Handle them under GDPR/CCPA where they apply, and respect creators' rights if you republish text.</li>
+</ul>
+<footer>Dasteh actors run on the Apify platform; pricing, limits and terms are on each actor's Apify Store page. This site sets no cookies and loads no third-party scripts.</footer>
+</body>
+</html>
