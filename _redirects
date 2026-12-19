@@ -1,4 +1,4 @@
-# /go/<channel>-<slug> -> Apify Store page (302). Channels: site, registry, github, readme, n8n.
+# /go/<channel>-<slug> -> Apify Store page (302). Channels: site, registry, github, readme, n8n, devto, ph.
 # Fallback map: the /go/* Pages Function (functions/go/[[path]].js) serves these same paths and
 # counts clicks; Cloudflare does not apply _redirects to Function-served paths. See dasteh/README.md.
 /go/site-ai-answer-brand-tracker https://apify.com/nimsical/ai-answer-brand-tracker 302
@@ -66,3 +66,29 @@
 /go/n8n-threads-scraper https://apify.com/nimsical/threads-scraper 302
 /go/n8n-tiktok-transcript-scraper https://apify.com/nimsical/tiktok-transcript-scraper 302
 /go/n8n-website-technology-detector https://apify.com/nimsical/website-technology-detector 302
+/go/devto-ai-answer-brand-tracker https://apify.com/nimsical/ai-answer-brand-tracker 302
+/go/devto-apify-store-rank https://apify.com/nimsical/apify-store-rank 302
+/go/devto-bluesky-scraper https://apify.com/nimsical/bluesky-scraper 302
+/go/devto-domain-company-enrichment https://apify.com/nimsical/domain-company-enrichment 302
+/go/devto-dev-registry-rank https://apify.com/nimsical/dev-registry-rank 302
+/go/devto-email-pattern-finder https://apify.com/nimsical/email-pattern-finder 302
+/go/devto-google-ads-library-scraper https://apify.com/nimsical/google-ads-library-scraper 302
+/go/devto-instagram-reels-transcript-scraper https://apify.com/nimsical/instagram-reels-transcript-scraper 302
+/go/devto-linkedin-ad-library-scraper https://apify.com/nimsical/linkedin-ad-library-scraper 302
+/go/devto-package-registry-rank https://apify.com/nimsical/package-registry-rank 302
+/go/devto-threads-scraper https://apify.com/nimsical/threads-scraper 302
+/go/devto-tiktok-transcript-scraper https://apify.com/nimsical/tiktok-transcript-scraper 302
+/go/devto-website-technology-detector https://apify.com/nimsical/website-technology-detector 302
+/go/ph-ai-answer-brand-tracker https://apify.com/nimsical/ai-answer-brand-tracker 302
+/go/ph-apify-store-rank https://apify.com/nimsical/apify-store-rank 302
+/go/ph-bluesky-scraper https://apify.com/nimsical/bluesky-scraper 302
+/go/ph-domain-company-enrichment https://apify.com/nimsical/domain-company-enrichment 302
+/go/ph-dev-registry-rank https://apify.com/nimsical/dev-registry-rank 302
+/go/ph-email-pattern-finder https://apify.com/nimsical/email-pattern-finder 302
+/go/ph-google-ads-library-scraper https://apify.com/nimsical/google-ads-library-scraper 302
+/go/ph-instagram-reels-transcript-scraper https://apify.com/nimsical/instagram-reels-transcript-scraper 302
+/go/ph-linkedin-ad-library-scraper https://apify.com/nimsical/linkedin-ad-library-scraper 302
+/go/ph-package-registry-rank https://apify.com/nimsical/package-registry-rank 302
+/go/ph-threads-scraper https://apify.com/nimsical/threads-scraper 302
+/go/ph-tiktok-transcript-scraper https://apify.com/nimsical/tiktok-transcript-scraper 302
+/go/ph-website-technology-detector https://apify.com/nimsical/website-technology-detector 302

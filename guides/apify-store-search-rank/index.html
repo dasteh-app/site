@@ -13,7 +13,7 @@
 <p><a href="/">&larr; Dasteh</a></p>
 <h1>Check where your Apify actor ranks in Apify Store search</h1>
 <p>You published an actor on Apify Store and want to know where it shows up for the keywords your users type, and whether a copy change moved it. The Store shows no rank, and checking by hand doesn't scale past a few keywords.</p>
-<p>The Apify Store Keyword Rank actor searches the Store's own public search API for each keyword and returns the ranked listings, with users in the last 30 days, rating and pricing model. Name your username and every keyword gets a status: <code>ranked</code> (with your positions), <code>not_in_top_n</code>, or <code>not_indexed</code>, meaning the public catalog lists none of your actors, so no keyword can rank them yet.</p>
+<p>The Apify Store Keyword Rank actor searches the Store's own public search API for each keyword and returns the ranked listings, with users in the last 30 days, rating and pricing model. Name your username and every keyword gets a status: <code>ranked</code> (with your positions), <code>beyond_depth</code> (absent from a result set the Store cut off at your depth), <code>not_in_top_n</code> (absent from a complete result set), <code>hidden_by_store_filter</code> (found only with the Store's default safety filter off), or <code>not_indexed</code>, meaning the public catalog lists none of your actors, so no keyword can rank them yet.</p>
 <h2 id="apify-store-rank">Apify Store Keyword Rank: Track Your Actor&#x27;s Search Position</h2>
 <p>Store page and pricing: <a href="/go/site-apify-store-rank">Apify Store</a> &middot; <a href="/actors/apify-store-rank/">actor page</a></p>
 <h3>1. Input</h3>
@@ -23,7 +23,7 @@
   ],
   &quot;maxResultsPerQuery&quot;: 25
 }</code></pre>
-<p>This is the exact input of the example run below, which named no username, so its summary has no highlight status. To track your own actors, add <code>"highlightUsername": "&lt;your-username&gt;"</code>: every keyword then reports <code>ranked</code> with your positions, <code>not_in_top_n</code> or <code>not_indexed</code>.</p>
+<p>This is the exact input of the example run below, which named no username, so its summary has no highlight status. To track your own actors, add <code>"highlightUsername": "&lt;your-username&gt;"</code>: every keyword then reports <code>ranked</code> with your positions, <code>beyond_depth</code>, <code>not_in_top_n</code>, <code>hidden_by_store_filter</code> or <code>not_indexed</code>.</p>
 <h3>2. Run it with curl</h3>
 <p>This waits for the run to finish (up to 300 seconds) and returns the rows. Runs bill to your Apify account; your API token is in the Apify Console under Settings &rarr; API &amp; Integrations. For bigger batches, start the run asynchronously (<code>POST /v2/acts/&hellip;/runs</code>) and read its dataset when it finishes; the example repo's script does that.</p>
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/nimsical~apify-store-rank/run-sync-get-dataset-items&quot; \
